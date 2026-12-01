@@ -135,7 +135,14 @@ fun SplashScreen(
                         shadowElevation = 8.dp,
                         modifier = Modifier.size(92.dp).scale(pulseScale)
                     ) {
-                        Box(contentAlignment = Alignment.Center) { Text("📖", fontSize = 46.sp) }
+                        Box(contentAlignment = Alignment.Center) {
+                            Image(
+                                painter = painterResource(id = R.drawable.applogo_new),
+                                contentDescription = "Logo de l'application",
+                                modifier = Modifier.size(68.dp),
+                                contentScale = ContentScale.Fit
+                            )
+                        }
                     }
                     Spacer(Modifier.height(18.dp))
                     Text(

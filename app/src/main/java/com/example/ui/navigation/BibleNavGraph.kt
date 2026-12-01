@@ -4,8 +4,12 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
@@ -17,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -24,7 +29,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.ads.AdManager
+import com.example.ads.findActivity
 import com.example.ui.components.AccessibilitySheet
+import com.example.ui.components.BannerAdView
 import com.example.ui.components.BibleBottomBar
 import com.example.ui.screens.BadgesScreen
 import com.example.ui.screens.DashboardScreen
@@ -42,6 +50,7 @@ fun BibleNavGraph(
     uiState: MainUiState,
     viewModel: MainViewModel
 ) {
+    val context = LocalContext.current
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: "splash"
@@ -53,17 +62,25 @@ fun BibleNavGraph(
     Scaffold(
         containerColor = ParchmentCream,
         bottomBar = {
-            if (showBottomBar) {
-                BibleBottomBar(
-                    currentRoute = currentRoute,
-                    onNavigate = { target ->
-                        navController.navigate(target) {
-                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(ParchmentCream)
+                    .navigationBarsPadding()
+            ) {
+                BannerAdView()
+                if (showBottomBar) {
+                    BibleBottomBar(
+                        currentRoute = currentRoute,
+                        onNavigate = { target ->
+                            navController.navigate(target) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -103,7 +120,11 @@ fun BibleNavGraph(
                     uiState = uiState,
                     onSelectTestament = viewModel::selectTestament,
                     onSearchChange = viewModel::updateSearchQuery,
-                    onOpenStory = { id -> navController.navigate("reader/$id") }
+                    onOpenStory = { id ->
+                        AdManager.showInterstitialIfReady(context.findActivity()) {
+                            navController.navigate("reader/$id")
+                        }
+                    }
                 )
             }
 
@@ -126,7 +147,9 @@ fun BibleNavGraph(
                         onBack = { navController.popBackStack() },
                         onStartQuiz = { id ->
                             viewModel.clearStreakBanner()
-                            navController.navigate("quiz/$id")
+                            AdManager.showInterstitialIfReady(context.findActivity()) {
+                                navController.navigate("quiz/$id")
+                            }
                         }
                     )
                 }
@@ -147,8 +170,10 @@ fun BibleNavGraph(
                             viewModel.recordQuizAndReadingCompletion(story, score, total)
                         },
                         onDoneNavigateHome = {
-                            navController.navigate("home") {
-                                popUpTo("home") { inclusive = true }
+                            AdManager.showInterstitialIfReady(context.findActivity()) {
+                                navController.navigate("home") {
+                                    popUpTo("home") { inclusive = true }
+                                }
                             }
                         },
                         onBackToStory = { navController.popBackStack() }

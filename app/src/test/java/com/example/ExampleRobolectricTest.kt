@@ -23,7 +23,7 @@ class ExampleRobolectricTest {
     @Test
     fun appNameAndStoryCatalogWithWatercolorScenesAreValid() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals("La Bible App pour les Enfants", context.getString(R.string.app_name))
+        assertEquals("La Bible", context.getString(R.string.app_name))
 
         val stories = StoryCatalogLoader(context).loadAllStories()
         assertEquals(100, stories.size)

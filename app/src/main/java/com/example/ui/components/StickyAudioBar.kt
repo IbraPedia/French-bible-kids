@@ -56,7 +56,6 @@ fun StickyAudioBar(
     ) {
         Column(
             modifier = Modifier
-                .navigationBarsPadding()
                 .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             Row(

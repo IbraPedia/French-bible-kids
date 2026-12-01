@@ -148,7 +148,7 @@ fun BibleBottomBar(
     NavigationBar(
         containerColor = ParchmentCream,
         tonalElevation = 6.dp,
-        windowInsets = WindowInsets.navigationBars
+        windowInsets = WindowInsets(0, 0, 0, 0)
     ) {
         items.forEach { (route, label, icons) ->
             val selected = currentRoute == route
