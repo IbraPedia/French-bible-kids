@@ -27,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.ui.components.InAppUpdateCard
+import com.example.update.UpdateUiState
 import com.example.model.Testament
 import com.example.ui.theme.HoneyGold
 import com.example.ui.theme.MeadowGreen
@@ -39,6 +41,9 @@ import com.example.ui.viewmodel.MainUiState
 @Composable
 fun HomeScreen(
     uiState: MainUiState,
+    updateState: UpdateUiState = UpdateUiState(),
+    onStartUpdate: () -> Unit = {},
+    onCompleteUpdate: () -> Unit = {},
     onSelectTestament: (Testament?) -> Unit,
     onSearchChange: (String) -> Unit,
     onOpenStory: (Int) -> Unit,
@@ -66,6 +71,13 @@ fun HomeScreen(
     ) {
         item {
             HomeTopHeader(uiState = uiState, onOpenStory = onOpenStory)
+        }
+        item {
+            InAppUpdateCard(
+                updateState = updateState,
+                onStartUpdate = onStartUpdate,
+                onCompleteUpdate = onCompleteUpdate
+            )
         }
         item {
             WorldCardsCarousel(

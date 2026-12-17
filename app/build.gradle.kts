@@ -16,8 +16,8 @@ android {
     applicationId = "com.LaBibleApppourlesEnfants"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.1"
+    versionCode = 3
+    versionName = "1.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -106,6 +106,10 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   implementation(libs.play.services.ads)
+  implementation(libs.play.app.update)
+  implementation(libs.play.app.update.ktx)
+  implementation(libs.play.billing)
+  implementation(libs.play.billing.ktx)
   // implementation(libs.coil.compose)
   // implementation(libs.converter.moshi)
   // implementation(libs.firebase.ai)

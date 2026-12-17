@@ -44,11 +44,15 @@ import com.example.ui.screens.StoryReaderScreen
 import com.example.ui.theme.ParchmentCream
 import com.example.ui.viewmodel.MainUiState
 import com.example.ui.viewmodel.MainViewModel
+import com.example.update.UpdateUiState
 
 @Composable
 fun BibleNavGraph(
     uiState: MainUiState,
-    viewModel: MainViewModel
+    viewModel: MainViewModel,
+    updateState: UpdateUiState = UpdateUiState(),
+    onStartUpdate: () -> Unit = {},
+    onCompleteUpdate: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val navController = rememberNavController()
@@ -118,6 +122,9 @@ fun BibleNavGraph(
             composable("home") {
                 HomeScreen(
                     uiState = uiState,
+                    updateState = updateState,
+                    onStartUpdate = onStartUpdate,
+                    onCompleteUpdate = onCompleteUpdate,
                     onSelectTestament = viewModel::selectTestament,
                     onSearchChange = viewModel::updateSearchQuery,
                     onOpenStory = { id ->
